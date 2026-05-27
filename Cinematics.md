@@ -72,7 +72,7 @@ Cyberpunk, Blade Runner, IBM and the Warhammer scenarios all ship one.
 - **Opt-in per file:** add `tracer: true` to a locked file's front-matter.
 - **Arms** at `startAfter` failed attempts (`0` = the moment the player runs `crack`).
 - **Each failed roll** drags it earlier by `penalty` seconds.
-- **A successful crack stops it** (and prints `evaded`, if set) — you got in before the trace finished.
+- **A successful crack *or* decrypt stops it** (and prints `evaded`, if set) — you got in before the trace finished.
 - **Hardened (nocrack) watched files:** attempting `crack` trips a fast trace of `nocrackSeconds`.
 - **Per-file overrides:** any of `tracerSeconds`, `tracerPenalty`, `tracerStartAfter`, `tracerNocrackSeconds` on the file win over the theme defaults — difficulty lives on the file.
 - Silent by design. One global countdown per session; cleared on `reboot`/theme switch.
@@ -89,7 +89,8 @@ face appears, the monitor "powers off", and the console **reboots**.
   "popupCount": 16,             // how many popups before the takeover
   "finalText": "FOUND YOU",
   "hold": 5,                    // seconds on the black screen before power-off
-  "smiley": ":)"                // optional TEXT override; omit for the drawn menace face
+  "smiley": ":)",               // optional TEXT override; omit for the drawn menace face
+  "sound": true                 // glitch + CRT power-off SFX (set false to silence)
 }
 ```
 
@@ -174,7 +175,7 @@ o jogador invade um arquivo **vigiado**. Só arquivos com `tracer: true` ativam
 - **Opt-in por arquivo:** `tracer: true` no front-matter de um arquivo trancado.
 - **Arma** em `startAfter` falhas (`0` = no instante do `crack`).
 - **Cada rolagem falha** adianta em `penalty` segundos.
-- **Crack bem-sucedido encerra** (e mostra `evaded`, se houver) — você entrou antes do trace terminar.
+- **Crack *ou* decrypt bem-sucedido encerra** (e mostra `evaded`, se houver) — você entrou antes do trace terminar.
 - **Arquivos blindados (nocrack) vigiados:** tentar `crack` dispara um trace rápido de `nocrackSeconds`.
 - **Overrides por arquivo:** `tracerSeconds`, `tracerPenalty`, `tracerStartAfter`, `tracerNocrackSeconds` no arquivo têm prioridade sobre o tema — a dificuldade mora no arquivo.
 - Silencioso por design. Uma contagem global por sessão; zera no `reboot`/troca de tema.
@@ -191,7 +192,8 @@ ameaçador aparece, o monitor "desliga" e o console **reinicia**.
   "popupCount": 16,             // quantos popups antes da tela final
   "finalText": "FOUND YOU",
   "hold": 5,                    // segundos na tela preta antes de desligar
-  "smiley": ":)"                // override de TEXTO opcional; omita pro rosto desenhado
+  "smiley": ":)",               // override de TEXTO opcional; omita pro rosto desenhado
+  "sound": true                 // SFX de glitch + monitor desligando (false silencia)
 }
 ```
 
