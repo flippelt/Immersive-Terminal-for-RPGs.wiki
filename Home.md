@@ -1,1 +1,52 @@
-Welcome to the Immersive-Terminal-for-RPGs wiki!
+# Immersive Terminal for RPGs — Wiki
+
+🇧🇷 [Português](#português) · 🇬🇧 [English](#english)
+
+This wiki documents the **specific functions** of the project: every command,
+how to author themes and scenarios, locked files, and the cinematic effects
+(events, self-destruct, tracer). The [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs)
+stays short — the detail lives here.
+
+---
+
+## English
+
+### Pages
+
+- **[Commands](Commands)** — every built-in command, keyboard shortcuts, GM mode, loading a campaign from the URL.
+- **[Authoring: Themes](Authoring-Themes)** — the theme skin JSON (palette, font, CRT, sounds, banner, boot).
+- **[Authoring: Scenarios](Authoring-Scenarios)** — the scenario folder, `scenario.json`, the `files/` tree, markdown rendering, login gate.
+- **[Locked Files](Locked-Files)** — front-matter reference, `crack` vs `decrypt`, difficulty rolls (`crackDC`), unlock chains (`reveals`).
+- **[Cinematics](Cinematics)** — unlock events, countdowns, self-destruct popup, the Cyberpunk tracer.
+- **[Architecture](Architecture)** — source layout and the self-hosted fonts.
+
+### Quick start
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
+
+See the [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs) for build/deploy and the feature overview.
+
+---
+
+## Português
+
+### Páginas
+
+- **[Comandos](Commands)** — todos os comandos built-in, atalhos de teclado, Modo Mestre, carregar campanha pela URL.
+- **[Autoria: Temas](Authoring-Themes)** — o JSON da skin do tema (paleta, fonte, CRT, sons, banner, boot).
+- **[Autoria: Cenários](Authoring-Scenarios)** — a pasta do cenário, `scenario.json`, a árvore `files/`, renderização markdown, login.
+- **[Arquivos Trancados](Locked-Files)** — referência do front-matter, `crack` vs `decrypt`, teste de dificuldade (`crackDC`), cadeias (`reveals`).
+- **[Cinematografia](Cinematics)** — eventos ao destrancar, contagens regressivas, popup de autodestruição, o rastreador do Cyberpunk.
+- **[Arquitetura](Architecture)** — layout do código-fonte e as fontes self-hosted.
+
+### Início rápido
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
+
+Veja o [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs) para build/deploy e a visão geral dos recursos.
