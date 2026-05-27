@@ -31,6 +31,12 @@ tracerStartAfter: 0            #   failed attempts before arming ·
 tracerNocrackSeconds: 3        #   fast trace when brute-forcing a hardened file
 checkDC: 12                    # makes `check` a scan roll (one per file)
 checkMisleadsOnFail: true      # a badly-failed scan returns a FALSE reading
+# --- decrypt minigame ---
+# nocrack files have it by default; `decryptGame` overrides either way:
+decryptGame: true              # true = force the minigame · false = no decrypt at all
+decryptWords: GHOST,CIPHER,DAEMON  # candidates (a different one is picked per file); or:
+decryptWord: SWORDFISH         #   a single fixed target
+decryptAttempts: 6             # guesses (default 6)
 ---
 Content revealed after unlocking.
 ```
@@ -39,10 +45,36 @@ The surveillance/recon keys are detailed in
 [Cinematics → Tracer](Cinematics#tracer-tracer) and
 [Recon scan](Cinematics#recon-scan-check-checkdc).
 
-### `crack` vs `decrypt`
+### Ways in — `crack`, `decrypt`, `unlock`
 
-- **`decrypt <file> [key]`** — opens by **password**. Omit the key and a masked dialog appears. The progress bar runs in its own popup over the dialog.
-- **`crack <file>`** — **brute force**. If `crackable: false`, crack is refused (`crackFailMessage`) and only `decrypt` works.
+- **`crack <file>`** — **brute force**. If `crackable: false`, crack is refused (`crackFailMessage`).
+- **`unlock <file> [key]`** — opens by **password**. Omit the key and a masked dialog appears; the progress bar runs in its own popup.
+- **`decrypt <file>`** — the cipher minigame below (when available).
+
+### Decrypt minigame {#decrypt-minigame}
+
+**Availability** — `decryptGame` decides, defaulting by crackability:
+
+| `decryptGame` | `crackable` | `decrypt` does |
+|---|---|---|
+| `true` | any | the minigame |
+| `false` | any | nothing — *encryption too high* (key must come from elsewhere; use `unlock`) |
+| *(unset)* | `false` (nocrack) | the minigame (default-on) |
+| *(unset)* | `true` | nothing — *encryption too high* |
+
+So every **nocrack** file offers `decrypt` unless the GM opts out with
+`decryptGame: false` (for keys discovered outside the terminal); crackable files
+must opt in with `decryptGame: true`.
+
+`decrypt <file>` launches a **Wordle-style cipher hunt**: type a same-length
+guess, Enter to submit, each letter scores **hit** (right spot) · **present**
+(wrong spot) · **miss**. Solve it within `decryptAttempts` (default 6) and the
+password is **recovered, the file unlocks**, and any active tracer is evaded.
+Lose → the cipher re-scrambles; try again or `unlock` with a known key.
+
+The target is a fixed `decryptWord`, a random pick from comma-separated
+`decryptWords`, or a built-in pool — **chosen per file** at load and shown in
+**`gmsheet`** (`decryptWord:KERNEL`) so the GM can drop hints.
 
 ### Difficulty check (`crackDC`)
 
@@ -51,7 +83,7 @@ If a file has `crackDC`, `crack` opens a dialog asking for the **player's roll**
 
 - Roll **greater** than the DC → the crack runs.
 - Otherwise it **fails** and spends one of `crackAttempts` (default 3).
-- Once attempts run out the file is in **lockout** — only the password (`decrypt`) opens it.
+- Once attempts run out the file is in **lockout** — only the password (`unlock`) opens it.
 
 The DC is hidden from players (visible only in GM mode). A roll-checked crack is
 also what arms the [tracer](Cinematics#tracer-tracer), if the theme/scenario
@@ -97,6 +129,11 @@ tracerStartAfter: 0            #   falhas antes de armar ·
 tracerNocrackSeconds: 3        #   trace rápido ao forçar arquivo blindado
 checkDC: 12                    # torna o `check` uma rolagem (uma por arquivo)
 checkMisleadsOnFail: true      # falha grave devolve uma leitura FALSA
+# --- minigame de decrypt (opcional) ---
+decryptGame: true              # `decrypt` vira uma caça à cifra estilo Wordle
+decryptWords: GHOST,CIPHER,DAEMON  # candidatas (aleatória por sessão); ou:
+decryptWord: SWORDFISH         #   um alvo fixo
+decryptAttempts: 6             # tentativas (padrão 6)
 ---
 Conteúdo revelado após o desbloqueio.
 ```
@@ -105,10 +142,33 @@ As chaves de vigilância/recon estão detalhadas em
 [Cinematografia → Rastreador](Cinematics#rastreador-tracer) e
 [Scan de recon](Cinematics#recon-scan-check-checkdc).
 
-### `crack` vs `decrypt`
+### Como entrar — `crack`, `decrypt`, `unlock`
 
-- **`decrypt <file> [key]`** — abre por **senha**. Sem a key, abre um diálogo mascarado. A barra de progresso roda no próprio popup sobre o diálogo.
-- **`crack <file>`** — **força bruta**. Se `crackable: false`, o crack é recusado (`crackFailMessage`) e só o `decrypt` funciona.
+- **`crack <file>`** — **força bruta**. Se `crackable: false`, é recusado (`crackFailMessage`).
+- **`unlock <file> [key]`** — abre por **senha**. Sem a key, abre um diálogo mascarado; a barra roda no próprio popup.
+- **`decrypt <file>`** — o minigame de cifra abaixo (quando disponível).
+
+### Minigame de decrypt {#decrypt-minigame}
+
+**Disponibilidade** — `decryptGame` decide, com padrão pela crackabilidade:
+
+| `decryptGame` | `crackable` | o `decrypt` faz |
+|---|---|---|
+| `true` | qualquer | o minigame |
+| `false` | qualquer | nada — *encriptação alta demais* (chave vem de fora; use `unlock`) |
+| *(omisso)* | `false` (nocrack) | o minigame (padrão) |
+| *(omisso)* | `true` | nada — *encriptação alta demais* |
+
+Ou seja: todo arquivo **nocrack** oferece `decrypt`, a menos que o Mestre desligue
+com `decryptGame: false` (pra chaves descobertas fora do terminal); arquivos
+crackeáveis precisam optar com `decryptGame: true`.
+
+O `decrypt <file>` abre uma **caça à cifra estilo Wordle**: palpite do mesmo
+tamanho, Enter pra enviar, cada letra pontua **acerto** · **presente** · **erro**.
+Resolva em `decryptAttempts` (padrão 6) e a senha é **recuperada, o arquivo abre**
+e o tracer ativo é evadido. Perder → a cifra se reembaralha. A palavra-alvo (fixa
+`decryptWord`, aleatória de `decryptWords`, ou de uma lista padrão) é **escolhida
+por arquivo** no load e aparece no **`gmsheet`** (`decryptWord:KERNEL`).
 
 ### Teste de dificuldade (`crackDC`)
 

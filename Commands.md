@@ -15,7 +15,8 @@
 | `grep <term> [path]` · `find <name>` | search content / filenames |
 | `check <file>` | scan a file's posture — lock, brute-force & surveillance (see [Cinematics](Cinematics#recon-scan-check-checkdc)) |
 | `crack <file>` | brute-force a locked file (progress bar) |
-| `decrypt <file> [key]` | unlock by password; omit `key` to open a dialog |
+| `decrypt <file>` | recover the key via the cipher minigame (see [Locked Files](Locked-Files#decrypt-minigame)); falls back to password unlock if the file has no game |
+| `unlock <file> [key]` | unlock with a known password; omit `key` for the secure dialog |
 | `query <question>` (alias `ask`) | interface with the system AI (see [Dialog](Authoring-Scenarios#dialog-conversational-query)) |
 | `theme [id]` | switch system |
 | `scenario [list\|load <id>]` | switch campaign within a system |
@@ -70,7 +71,8 @@ Handy for a GM bookmark:
 | `grep <termo> [path]` · `find <nome>` | busca conteúdo / nomes de arquivo |
 | `check <file>` | escaneia a postura do arquivo — trava, força-bruta e vigilância (veja [Cinematografia](Cinematics#recon-scan-check-checkdc)) |
 | `crack <file>` | força bruta em arquivo trancado (barra de progresso) |
-| `decrypt <file> [key]` | desbloqueia por senha; sem `key` abre um modal |
+| `decrypt <file>` | recupera a chave no minigame de cifra (veja [Arquivos Trancados](Locked-Files#decrypt-minigame)); cai no unlock por senha se o arquivo não tiver game |
+| `unlock <file> [key]` | desbloqueia com a senha conhecida; sem `key` abre o modal seguro |
 | `query <pergunta>` (alias `ask`) | conversa com a IA do sistema (veja [Dialog](Authoring-Scenarios#dialog-conversational-query)) |
 | `theme [id]` | troca de sistema |
 | `scenario [list\|load <id>]` | troca de campanha dentro do sistema |
