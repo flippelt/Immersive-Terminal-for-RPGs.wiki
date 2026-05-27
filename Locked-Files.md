@@ -23,9 +23,21 @@ crackFailMessage: encryption too strong   # if crackable=false
 crackDC: 12                    # difficulty check: crack opens a roll dialog
 crackAttempts: 3               # lives before lockout (default 3)
 reveals: /vault/other.dat      # chain: on unlock, reveals another file's key
+# --- surveillance / recon (needs a `tracer` block on the theme/scenario) ---
+tracer: true                   # this file arms the tracer on intrusion
+tracerSeconds: 25              # per-file overrides (win over theme defaults):
+tracerPenalty: 8               #   window · seconds lost per failed roll ·
+tracerStartAfter: 0            #   failed attempts before arming ·
+tracerNocrackSeconds: 3        #   fast trace when brute-forcing a hardened file
+checkDC: 12                    # makes `check` a scan roll (one per file)
+checkMisleadsOnFail: true      # a badly-failed scan returns a FALSE reading
 ---
 Content revealed after unlocking.
 ```
+
+The surveillance/recon keys are detailed in
+[Cinematics → Tracer](Cinematics#tracer-tracer) and
+[Recon scan](Cinematics#recon-scan-check-checkdc).
 
 ### `crack` vs `decrypt`
 
@@ -77,9 +89,21 @@ crackFailMessage: encryption too strong   # se crackable=false
 crackDC: 12                    # teste de dificuldade: crack abre um diálogo pedindo a rolagem
 crackAttempts: 3               # vidas antes do lockout (padrão 3)
 reveals: /cofre/outro.dat      # cadeia: ao destrancar, revela a senha de outro arquivo
+# --- vigilância / recon (precisa de um bloco `tracer` no tema/cenário) ---
+tracer: true                   # este arquivo arma o tracer ao ser invadido
+tracerSeconds: 25              # overrides por arquivo (têm prioridade):
+tracerPenalty: 8               #   janela · segundos perdidos por rolagem falha ·
+tracerStartAfter: 0            #   falhas antes de armar ·
+tracerNocrackSeconds: 3        #   trace rápido ao forçar arquivo blindado
+checkDC: 12                    # torna o `check` uma rolagem (uma por arquivo)
+checkMisleadsOnFail: true      # falha grave devolve uma leitura FALSA
 ---
 Conteúdo revelado após o desbloqueio.
 ```
+
+As chaves de vigilância/recon estão detalhadas em
+[Cinematografia → Rastreador](Cinematics#rastreador-tracer) e
+[Scan de recon](Cinematics#recon-scan-check-checkdc).
 
 ### `crack` vs `decrypt`
 

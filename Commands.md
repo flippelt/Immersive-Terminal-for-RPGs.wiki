@@ -13,6 +13,7 @@
 | `help` | command list |
 | `ls [path]` · `cd <path>` · `cat <file>` · `pwd` | filesystem navigation |
 | `grep <term> [path]` · `find <name>` | search content / filenames |
+| `check <file>` | scan a file's posture — lock, brute-force & surveillance (see [Cinematics](Cinematics#recon-scan-check-checkdc)) |
 | `crack <file>` | brute-force a locked file (progress bar) |
 | `decrypt <file> [key]` | unlock by password; omit `key` to open a dialog |
 | `query <question>` (alias `ask`) | interface with the system AI (see [Dialog](Authoring-Scenarios#dialog-conversational-query)) |
@@ -29,6 +30,10 @@
 Each scenario also adds its own commands — e.g. `vk`/`enhance` in Blade Runner,
 `pipboy`/`rads` in Fallout, `trace`/`deploy` in Cyberpunk. These are declared in
 the scenario's `commands` block (see [Authoring: Scenarios](Authoring-Scenarios)).
+
+**Themed aliases:** a scenario may map its own verb onto a built-in via an
+`aliases` block, so the recon scan reads in-fiction — `audit` (IBM), `auspex`
+(Warhammer), `scan`/`probe` (Cyberpunk/Blade Runner) all resolve to `check`.
 
 ### Shortcuts and UI
 
@@ -63,6 +68,7 @@ Handy for a GM bookmark:
 | `help` | lista de comandos |
 | `ls [path]` · `cd <path>` · `cat <file>` · `pwd` | navegação no filesystem |
 | `grep <termo> [path]` · `find <nome>` | busca conteúdo / nomes de arquivo |
+| `check <file>` | escaneia a postura do arquivo — trava, força-bruta e vigilância (veja [Cinematografia](Cinematics#recon-scan-check-checkdc)) |
 | `crack <file>` | força bruta em arquivo trancado (barra de progresso) |
 | `decrypt <file> [key]` | desbloqueia por senha; sem `key` abre um modal |
 | `query <pergunta>` (alias `ask`) | conversa com a IA do sistema (veja [Dialog](Authoring-Scenarios#dialog-conversational-query)) |
@@ -75,6 +81,10 @@ Handy for a GM bookmark:
 | `selfdestruct` (alias `destruct`) | arma o popup de autodestruição (se o cenário definir) |
 | `reset` | apaga o progresso de desbloqueio do cenário |
 | `whoami` · `date` · `motd` · `clear` · `reboot` | utilitários |
+
+**Aliases temáticos:** um cenário pode mapear seu próprio verbo num built-in via
+bloco `aliases`, pro recon soar in-fiction — `audit` (IBM), `auspex` (Warhammer),
+`scan`/`probe` (Cyberpunk/Blade Runner) resolvem pra `check`.
 
 Cada cenário ainda adiciona comandos próprios — ex.: `vk`/`enhance` no Blade
 Runner, `pipboy`/`rads` no Fallout, `trace`/`deploy` no Cyberpunk. Eles são

@@ -47,24 +47,66 @@ reaching zero detonates.
 
 ### Tracer (`tracer`) {#tracer-tracer}
 
-Cyberpunk-style. When the player starts a roll-checked `crack` (a file with
-`crackDC` — see [Locked Files](Locked-Files)), a popup opens in the **top-right
-corner** with a silent countdown — just to show they're being traced. Each
-**failed roll** drags the tracer **earlier**. Time and penalty are set by the GM
-(in `scenario.json` or the theme skin).
+A silent top-right countdown that fires when a player intrudes on a **watched**
+file. Only files that opt in with `tracer: true` arm it (others are "just
+protected"). Available on any theme/scenario that defines a `tracer` block —
+Cyberpunk, Blade Runner, IBM and the Warhammer scenarios all ship one.
 
 ```jsonc
 "tracer": {
-  "seconds": 30,                          // total countdown time
-  "penalty": 7,                           // seconds removed per failed roll
-  "label": "ICE TRACE",                   // counter prefix
-  "active": "ICE TRACE ACTIVE",           // title while tracing
-  "complete": "TRACE COMPLETE — LOCATION FIXED"  // title at zero
+  "seconds": 30,                 // window length
+  "penalty": 7,                  // seconds removed per failed crack roll
+  "startAfter": 1,               // failed attempts before it arms (0 = on the crack command)
+  "nocrackSeconds": 5,           // fast trace when brute-forcing a HARDENED watched file
+  "label": "ICE TRACE",
+  "active": "ICE TRACE ACTIVE",
+  "complete": "TRACE COMPLETE — LOCATION FIXED",
+  "evaded": ">>> trace evaded.",         // optional line shown when a crack succeeds
+  "checkAlert": "SUSPICIOUS ACTIVITY DETECTED",  // see Recon below
+  "caught": { /* the "FOUND YOU" climax — see below */ }
 }
 ```
 
-The tracer is silent by design (no beep). It starts once per session on the
-first roll-checked crack and persists until reboot/theme switch.
+**Behavior**
+
+- **Opt-in per file:** add `tracer: true` to a locked file's front-matter.
+- **Arms** at `startAfter` failed attempts (`0` = the moment the player runs `crack`).
+- **Each failed roll** drags it earlier by `penalty` seconds.
+- **A successful crack stops it** (and prints `evaded`, if set) — you got in before the trace finished.
+- **Hardened (nocrack) watched files:** attempting `crack` trips a fast trace of `nocrackSeconds`.
+- **Per-file overrides:** any of `tracerSeconds`, `tracerPenalty`, `tracerStartAfter`, `tracerNocrackSeconds` on the file win over the theme defaults — difficulty lives on the file.
+- Silent by design. One global countdown per session; cleared on `reboot`/theme switch.
+
+#### The "caught" climax (`tracer.caught`)
+
+When the window hits zero, an optional climax plays — **FOUND YOU** popups
+scatter, then a black screen types the final line letter-by-letter, a menacing
+face appears, the monitor "powers off", and the console **reboots**.
+
+```jsonc
+"caught": {
+  "popups": ["FOUND YOU!", "I SEE YOU", "GOTCHA"],
+  "popupCount": 16,             // how many popups before the takeover
+  "finalText": "FOUND YOU",
+  "hold": 5,                    // seconds on the black screen before power-off
+  "smiley": ":)"                // optional TEXT override; omit for the drawn menace face
+}
+```
+
+### Recon scan (`check`, `checkDC`)
+
+`check <file>` reads a file's posture — lock, brute-force and **surveillance**
+(whether it arms the tracer). Free & passive by default. If the file sets
+`checkDC`, the scan becomes a **roll**, resolved once per file, whose quality
+scales with the margin: **precise** (≥ DC+5) · **ambiguous** (near) ·
+**inconclusive** (fail). With `checkMisleadsOnFail` (file or scenario), a bad
+scan returns a **false** reading instead. GM mode always sees the truth.
+
+A **repeat scan** of an already-scanned file raises the ICE alert
+(`tracer.checkAlert`) — a warning window only — **and burns one `startAfter`
+grace** on that file (so re-probing makes the eventual trace arm sooner). Scans
+never start the trace themselves. Themed command aliases (e.g. `audit`,
+`auspex`, `scan`) map to `check` — see [Commands](Commands).
 
 ---
 
@@ -107,22 +149,63 @@ aborta; chegar a zero detona.
 
 ### Rastreador (`tracer`) {#rastreador-tracer}
 
-Estilo Cyberpunk. Quando o jogador inicia um `crack` com teste de rolagem
-(arquivo com `crackDC` — veja [Arquivos Trancados](Locked-Files)), abre um popup
-no **canto superior direito** com uma contagem regressiva silenciosa — só pra
-mostrar que ele está sendo rastreado. Cada **rolagem falha** **adianta** o
-rastreador. Tempo e punição são definidos pelo Mestre (no `scenario.json` ou no
-skin do tema).
+Uma contagem regressiva silenciosa no canto superior direito que dispara quando
+o jogador invade um arquivo **vigiado**. Só arquivos com `tracer: true` ativam
+(os outros são "só protegidos"). Disponível em qualquer tema/cenário com um bloco
+`tracer` — Cyberpunk, Blade Runner, IBM e os cenários de Warhammer já trazem um.
 
 ```jsonc
 "tracer": {
-  "seconds": 30,                          // tempo total da contagem
-  "penalty": 7,                           // segundos removidos por erro
-  "label": "ICE TRACE",                   // prefixo do contador
-  "active": "ICE TRACE ACTIVE",           // título enquanto rastreia
-  "complete": "TRACE COMPLETE — LOCATION FIXED"  // título ao zerar
+  "seconds": 30,                 // duração da janela
+  "penalty": 7,                  // segundos removidos por rolagem falha
+  "startAfter": 1,               // falhas antes de armar (0 = no comando crack)
+  "nocrackSeconds": 5,           // trace rápido ao forçar arquivo BLINDADO vigiado
+  "label": "ICE TRACE",
+  "active": "ICE TRACE ACTIVE",
+  "complete": "TRACE COMPLETE — LOCATION FIXED",
+  "evaded": ">>> trace evaded.",         // linha opcional ao crackear com sucesso
+  "checkAlert": "SUSPICIOUS ACTIVITY DETECTED",  // veja Recon abaixo
+  "caught": { /* o clímax "FOUND YOU" — veja abaixo */ }
 }
 ```
 
-O rastreador é silencioso por design (sem beep). Inicia uma vez por sessão no
-primeiro crack com teste de rolagem e dura até reboot/troca de tema.
+**Comportamento**
+
+- **Opt-in por arquivo:** `tracer: true` no front-matter de um arquivo trancado.
+- **Arma** em `startAfter` falhas (`0` = no instante do `crack`).
+- **Cada rolagem falha** adianta em `penalty` segundos.
+- **Crack bem-sucedido encerra** (e mostra `evaded`, se houver) — você entrou antes do trace terminar.
+- **Arquivos blindados (nocrack) vigiados:** tentar `crack` dispara um trace rápido de `nocrackSeconds`.
+- **Overrides por arquivo:** `tracerSeconds`, `tracerPenalty`, `tracerStartAfter`, `tracerNocrackSeconds` no arquivo têm prioridade sobre o tema — a dificuldade mora no arquivo.
+- Silencioso por design. Uma contagem global por sessão; zera no `reboot`/troca de tema.
+
+#### O clímax "caught" (`tracer.caught`)
+
+Quando a janela zera, toca um clímax opcional — popups **FOUND YOU** se
+espalham, depois uma tela preta digita a linha final letra a letra, um rosto
+ameaçador aparece, o monitor "desliga" e o console **reinicia**.
+
+```jsonc
+"caught": {
+  "popups": ["FOUND YOU!", "I SEE YOU", "GOTCHA"],
+  "popupCount": 16,             // quantos popups antes da tela final
+  "finalText": "FOUND YOU",
+  "hold": 5,                    // segundos na tela preta antes de desligar
+  "smiley": ":)"                // override de TEXTO opcional; omita pro rosto desenhado
+}
+```
+
+### Scan de recon (`check`, `checkDC`)
+
+`check <file>` lê a postura do arquivo — trava, força-bruta e **vigilância** (se
+arma o tracer). Passivo e grátis por padrão. Se o arquivo tem `checkDC`, vira uma
+**rolagem** (uma por arquivo) cuja qualidade escala com a margem: **precisa**
+(≥ DC+5) · **ambígua** (perto) · **inconclusiva** (falha). Com
+`checkMisleadsOnFail` (arquivo ou cenário), uma falha grave devolve uma leitura
+**falsa**. O Modo Mestre sempre vê a verdade.
+
+Um **re-scan** de um arquivo já escaneado dispara o alerta ICE
+(`tracer.checkAlert`) — só uma janela de aviso — **e gasta uma graça de
+`startAfter`** daquele arquivo (re-sondar adianta o trace). O scan nunca inicia o
+trace sozinho. Aliases temáticos (ex.: `audit`, `auspex`, `scan`) mapeiam pro
+`check` — veja [Comandos](Commands).
