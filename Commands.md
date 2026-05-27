@@ -19,6 +19,7 @@
 | `theme [id]` | switch system |
 | `scenario [list\|load <id>]` | switch campaign within a system |
 | `loadscenario [url]` | load a custom scenario (URL, or paste JSON — see [Custom Scenarios](Custom-Scenarios)) |
+| `sharescenario` | copy a link that embeds the loaded custom scenario |
 | `volume [0-100\|mute\|unmute]` | audio level |
 | `hum [on\|off]` | ambient CRT hum (off by default) |
 | `selfdestruct` (alias `destruct`) | arm the self-destruct popup (if the scenario defines it) |
@@ -68,6 +69,7 @@ Handy for a GM bookmark:
 | `theme [id]` | troca de sistema |
 | `scenario [list\|load <id>]` | troca de campanha dentro do sistema |
 | `loadscenario [url]` | carrega um cenário custom (URL, ou cola JSON — veja [Cenários Custom](Custom-Scenarios)) |
+| `sharescenario` | copia um link que embute o cenário custom carregado |
 | `volume [0-100\|mute\|unmute]` | nível de áudio |
 | `hum [on\|off]` | hum ambiente de CRT (desligado por padrão) |
 | `selfdestruct` (alias `destruct`) | arma o popup de autodestruição (se o cenário definir) |

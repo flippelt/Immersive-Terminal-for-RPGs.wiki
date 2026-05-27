@@ -44,6 +44,15 @@ public/fonts/              self-hosted fonts (.ttf/.otf)
 - Files under `files/` are loaded via `import.meta.glob` and parsed for front-matter at build time; directories are inferred from the path tree.
 - No backend, no client-side router — the theme/scenario are chosen via URL query params (`?theme=…&scenario=…`).
 
+### Offline / PWA
+
+The app installs and runs offline. A service worker (`public/sw.js`,
+cache-first with a background refresh) caches the shell, code, fonts and
+scenarios after one online visit; the web manifest (`public/manifest.webmanifest`,
+relative paths) makes it installable under both the Pages subpath and the
+domain root. Registered in production only, scoped to `import.meta.env.BASE_URL`.
+Handy for running the prop at a table with no/flaky wifi.
+
 ### Fonts
 
 Self-hosted in [`public/fonts/`](https://github.com/flippelt/Immersive-Terminal-for-RPGs/tree/main/public/fonts) — no external calls.
@@ -92,6 +101,15 @@ public/fonts/              fontes self-hosted (.ttf/.otf)
 - **`composeTheme(themeId, scenarioId)`** mescla a skin do tema com um cenário, retornando o objeto de tema em runtime que o `Terminal.jsx` lê.
 - Arquivos em `files/` são carregados via `import.meta.glob` e têm o front-matter parseado em build time; diretórios são inferidos da árvore de paths.
 - Sem backend, sem router no cliente — tema/cenário são escolhidos por query params na URL (`?theme=…&scenario=…`).
+
+### Offline / PWA
+
+O app instala e roda offline. Um service worker (`public/sw.js`, cache-first com
+refresh em background) guarda o shell, código, fontes e cenários após uma visita
+online; o web manifest (`public/manifest.webmanifest`, paths relativos) o torna
+instalável tanto no subpath do Pages quanto na raiz do domínio. Registrado só em
+produção, com escopo em `import.meta.env.BASE_URL`. Útil pra rodar o prop numa
+mesa com wifi ruim ou sem internet.
 
 ### Fontes
 

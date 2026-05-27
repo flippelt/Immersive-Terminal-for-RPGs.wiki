@@ -18,6 +18,14 @@ scenario bundle from a URL or paste it as JSON.
 A **CUSTOM** badge shows in the top bar while a custom scenario is active.
 Switching theme or scenario (or using the switcher) drops it.
 
+### Share link (no hosting)
+
+With a custom scenario active, run **`sharescenario`** — it builds a link that
+embeds the whole bundle in the URL (`?scenario64=…`, base64url) and copies it to
+the clipboard. Send that single link and the recipient opens straight into your
+campaign — no file hosting, no CORS. Best for small/medium bundles; for very
+large ones (big images, many files) host the JSON and use `?scenarioUrl=`.
+
 ### Bundle format
 
 A bundle mirrors a `scenario.json` plus a `files` map and an optional base
@@ -64,6 +72,14 @@ A bundle mirrors a `scenario.json` plus a `files` map and an optional base
 
 Um selo **CUSTOM** aparece na barra de cima enquanto um cenário custom está
 ativo. Trocar de tema ou cenário (ou usar o switcher) o descarta.
+
+### Link compartilhável (sem hospedar)
+
+Com um cenário custom ativo, rode **`sharescenario`** — ele monta um link que
+embute o bundle inteiro na URL (`?scenario64=…`, base64url) e copia pra área de
+transferência. Mande esse link único e quem abrir já cai direto na sua campanha
+— sem hospedar arquivo, sem CORS. Melhor pra bundles pequenos/médios; pra muito
+grandes (imagens pesadas, muitos arquivos), hospede o JSON e use `?scenarioUrl=`.
 
 ### Formato do bundle
 
