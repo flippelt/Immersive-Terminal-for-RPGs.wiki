@@ -15,7 +15,8 @@ stays short — the detail lives here.
 
 - **[Commands](Commands)** — every built-in command, keyboard shortcuts, GM mode, loading a campaign from the URL.
 - **[Authoring: Themes](Authoring-Themes)** — the theme skin JSON (palette, font, CRT, sounds, banner, boot).
-- **[Authoring: Scenarios](Authoring-Scenarios)** — the scenario folder, `scenario.json`, the `files/` tree, markdown rendering, login gate.
+- **[Authoring: Scenarios](Authoring-Scenarios)** — the scenario folder, `scenario.json`, the `files/` tree, markdown, login, dialog (`query`), images.
+- **[Custom Scenarios](Custom-Scenarios)** — load a campaign from a URL or pasted JSON, no repo edit.
 - **[Locked Files](Locked-Files)** — front-matter reference, `crack` vs `decrypt`, difficulty rolls (`crackDC`), unlock chains (`reveals`).
 - **[Cinematics](Cinematics)** — unlock events, countdowns, self-destruct popup, the Cyberpunk tracer.
 - **[Architecture](Architecture)** — source layout and the self-hosted fonts.
@@ -37,7 +38,8 @@ See the [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs) for bu
 
 - **[Comandos](Commands)** — todos os comandos built-in, atalhos de teclado, Modo Mestre, carregar campanha pela URL.
 - **[Autoria: Temas](Authoring-Themes)** — o JSON da skin do tema (paleta, fonte, CRT, sons, banner, boot).
-- **[Autoria: Cenários](Authoring-Scenarios)** — a pasta do cenário, `scenario.json`, a árvore `files/`, renderização markdown, login.
+- **[Autoria: Cenários](Authoring-Scenarios)** — a pasta do cenário, `scenario.json`, a árvore `files/`, markdown, login, dialog (`query`), imagens.
+- **[Cenários Custom](Custom-Scenarios)** — carregar uma campanha de uma URL ou JSON colado, sem editar o repo.
 - **[Arquivos Trancados](Locked-Files)** — referência do front-matter, `crack` vs `decrypt`, teste de dificuldade (`crackDC`), cadeias (`reveals`).
 - **[Cinematografia](Cinematics)** — eventos ao destrancar, contagens regressivas, popup de autodestruição, o rastreador do Cyberpunk.
 - **[Arquitetura](Architecture)** — layout do código-fonte e as fontes self-hosted.

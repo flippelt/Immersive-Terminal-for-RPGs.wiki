@@ -15,8 +15,10 @@
 | `grep <term> [path]` · `find <name>` | search content / filenames |
 | `crack <file>` | brute-force a locked file (progress bar) |
 | `decrypt <file> [key]` | unlock by password; omit `key` to open a dialog |
+| `query <question>` (alias `ask`) | interface with the system AI (see [Dialog](Authoring-Scenarios#dialog-conversational-query)) |
 | `theme [id]` | switch system |
 | `scenario [list\|load <id>]` | switch campaign within a system |
+| `loadscenario [url]` | load a custom scenario (URL, or paste JSON — see [Custom Scenarios](Custom-Scenarios)) |
 | `volume [0-100\|mute\|unmute]` | audio level |
 | `hum [on\|off]` | ambient CRT hum (off by default) |
 | `selfdestruct` (alias `destruct`) | arm the self-destruct popup (if the scenario defines it) |
@@ -62,8 +64,10 @@ Handy for a GM bookmark:
 | `grep <termo> [path]` · `find <nome>` | busca conteúdo / nomes de arquivo |
 | `crack <file>` | força bruta em arquivo trancado (barra de progresso) |
 | `decrypt <file> [key]` | desbloqueia por senha; sem `key` abre um modal |
+| `query <pergunta>` (alias `ask`) | conversa com a IA do sistema (veja [Dialog](Authoring-Scenarios#dialog-conversational-query)) |
 | `theme [id]` | troca de sistema |
 | `scenario [list\|load <id>]` | troca de campanha dentro do sistema |
+| `loadscenario [url]` | carrega um cenário custom (URL, ou cola JSON — veja [Cenários Custom](Custom-Scenarios)) |
 | `volume [0-100\|mute\|unmute]` | nível de áudio |
 | `hum [on\|off]` | hum ambiente de CRT (desligado por padrão) |
 | `selfdestruct` (alias `destruct`) | arma o popup de autodestruição (se o cenário definir) |

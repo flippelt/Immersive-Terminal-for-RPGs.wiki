@@ -4,6 +4,7 @@
 - [Commands · Comandos](Commands)
 - [Authoring: Themes · Temas](Authoring-Themes)
 - [Authoring: Scenarios · Cenários](Authoring-Scenarios)
+- [Custom Scenarios · Custom](Custom-Scenarios)
 - [Locked Files · Trancados](Locked-Files)
 - [Cinematics · Cinematografia](Cinematics)
 - [Architecture · Arquitetura](Architecture)

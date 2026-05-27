@@ -68,6 +68,41 @@ dialog appears after boot, and the `motd` is withheld until access is granted.
 }
 ```
 
+### Dialog: conversational query
+
+`query <question>` (alias `ask`) lets the player "talk to the system AI". A
+`dialog` block maps keywords to responses — the player's words are lowercased
+and matched (substring) against each response's `match` terms; first hit wins,
+else `fallback`. When no `dialog` is set, a scenario's static `query` command
+(under `commands`) still runs, so existing gags keep working.
+
+```jsonc
+"dialog": {
+  "thinking": "PROCESSING QUERY...",       // optional muted lead-in
+  "fallback": "INSUFFICIENT DATA.",        // when nothing matches
+  "responses": [
+    { "match": ["special order", "937"], "type": "err", "lines": ["CREW EXPENDABLE."] },
+    { "match": "organism", "lines": ["UNCLASSIFIED. HOSTILE."] }
+  ]
+}
+```
+
+### Images in files
+
+A file's front-matter can carry `image: <url-or-dataURI>` (optional `imageAlt:`).
+`cat`-ing it renders that picture, CRT-filtered, above the text — Esper photos,
+maps, mugshots. Use a data URI (e.g. an inline SVG) to stay asset-free. Plain
+ASCII art needs nothing special — it prints raw.
+
+```
+---
+image: data:image/svg+xml,%3Csvg ... %3C/svg%3E
+imageAlt: suspect still, frame 47
+---
+# CAPTION
+...text below the image...
+```
+
 ---
 
 ## Português
@@ -128,4 +163,39 @@ diálogo mascarado após o boot, e o `motd` só aparece depois do acesso concedi
   "granted": "Welcome back, Dr. Halden.",
   "denied": "ACCESS DENIED."
 }
+```
+
+### Dialog: query conversacional
+
+`query <pergunta>` (alias `ask`) deixa o jogador "conversar com a IA do
+sistema". Um bloco `dialog` mapeia palavras-chave para respostas — as palavras
+do jogador são minusculadas e comparadas (substring) com os `match` de cada
+resposta; o primeiro acerto vence, senão usa `fallback`. Sem `dialog`, um comando
+`query` estático do cenário (em `commands`) ainda roda, preservando gags antigos.
+
+```jsonc
+"dialog": {
+  "thinking": "PROCESSING QUERY...",       // linha muted opcional
+  "fallback": "INSUFFICIENT DATA.",        // quando nada casa
+  "responses": [
+    { "match": ["special order", "937"], "type": "err", "lines": ["CREW EXPENDABLE."] },
+    { "match": "organism", "lines": ["UNCLASSIFIED. HOSTILE."] }
+  ]
+}
+```
+
+### Imagens em arquivos
+
+O front-matter de um arquivo pode ter `image: <url-ou-dataURI>` (e `imageAlt:`
+opcional). Ao dar `cat`, a imagem aparece com filtro CRT acima do texto — fotos
+Esper, mapas, mugshots. Use data URI (ex.: um SVG inline) pra não depender de
+asset. Arte ASCII não precisa de nada especial — imprime cru.
+
+```
+---
+image: data:image/svg+xml,%3Csvg ... %3C/svg%3E
+imageAlt: still do suspeito, frame 47
+---
+# LEGENDA
+...texto abaixo da imagem...
 ```
