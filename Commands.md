@@ -57,6 +57,10 @@ Several commands hand off to a popup instead of dumping output inline:
   failed crack roll, decrypt minigame loss) show a quick acknowledge popup.
   **Any tracer time penalty waits for the popup to close**, so the trace
   doesn't bleed seconds while you're still reading the message.
+- **`decrypt`** opens with an optional luck-roll popup above the wordle —
+  one shot per file, d20 outcome, ranges from "lose 2 attempts" on a
+  crit-fail to "reveal 3 letters" on a natural 20 (full details in
+  [Locked Files → Luck roll](Locked-Files#luck-roll)).
 
 All popups close with **`Esc`**, the **`×`** button, or clicking the backdrop.
 The help popup additionally lets you **drag the header** to move it (desktop
@@ -140,6 +144,10 @@ Vários comandos abrem um popup em vez de despejar a saída inline:
   rápido de confirmação. **Qualquer penalidade de tempo do tracer só é
   aplicada depois do popup fechar**, então o trace não consome segundos
   enquanto você lê a mensagem.
+- **`decrypt`** abre com um popup opcional de rolagem de sorte acima do
+  wordle — uma chance por arquivo, resultado em d20, indo de "perde 2
+  tentativas" no crítico de falha a "revela 3 letras" no 20 natural
+  (detalhes em [Arquivos Trancados → Rolagem de sorte](Locked-Files#luck-roll)).
 
 Todos os popups fecham com **`Esc`**, o botão **`×`** ou clicando no backdrop.
 O popup do `help` ainda permite **arrastar o cabeçalho** pra mover (só

@@ -37,6 +37,7 @@ decryptGame: true              # true = force the minigame · false = no decrypt
 decryptWords: GHOST,CIPHER,DAEMON  # candidates (a different one is picked per file); or:
 decryptWord: SWORDFISH         #   a single fixed target
 decryptAttempts: 6             # guesses (default 6)
+decryptLuck: false             # hide the "Feelin' Lucky?" d20 popup on this file
 ---
 Content revealed after unlocking.
 ```
@@ -87,6 +88,42 @@ Lose → the cipher re-scrambles; try again or `unlock` with a known key.
 The target is a fixed `decryptWord`, a random pick from comma-separated
 `decryptWords`, or a built-in pool — **chosen per file** at load and shown in
 **`gmsheet`** (`decryptWord:KERNEL`) so the GM can drop hints.
+
+#### Luck roll ("Feelin' Lucky? ;)") {#luck-roll}
+
+When the decrypt minigame opens, a small popup sits above the wordle with a
+**d20** field. The player can pull it once per file for a chance at help —
+or a handicap.
+
+| Roll | Outcome | Smiley |
+|---|---|---|
+| **1** | critical fail — **lose 2 attempts** (rendered as ✗ rows at the top of the grid) | `;_;` (red jitter) |
+| 2–9 | lose 1 attempt | `:/` |
+| 10–14 | **reveal 1 letter** of the target word in a hint row above the grid | `:)` |
+| 15–19 | reveal 2 letters | `;)` (green pulse) |
+| **20** | natural 20 — **reveal 3 letters** | `\o/` (green burst) |
+
+**One shot per file.** The popup is offered once per opening. Rolling
+*or* submitting any wordle guess consumes the slot — you can ignore the
+roll entirely by just starting to type. **A pure Esc/backdrop cancel does
+NOT consume the slot**, so a player who bailed out before doing anything
+still gets their shot when they re-open the file.
+
+**The roll's effect persists across cancels.** If you rolled a crit-fail
+and bailed out before finishing the wordle, the 2 burned rows are still
+there when you re-open the file. Same for revealed letters — the rolled
+outcome (and its random letter picks) is remembered per file. Resets on
+`reboot` / scenario switch along with the rest of the session.
+
+**Revealed letters teach, they don't auto-fill.** The hint row shows
+which letter sits at which position, but the player still has to type the
+full word in their guess for it to count.
+
+**GM opt-out:** add `decryptLuck: false` to a file's front-matter to hide
+the popup entirely on that file — for hard-mode challenges where the
+GM doesn't want a bailout.
+
+> Feature suggested by **Pedro Fuster**.
 
 ### Difficulty check (`crackDC`)
 
@@ -146,6 +183,7 @@ decryptGame: true              # `decrypt` vira uma caça à cifra estilo Wordle
 decryptWords: GHOST,CIPHER,DAEMON  # candidatas (aleatória por sessão); ou:
 decryptWord: SWORDFISH         #   um alvo fixo
 decryptAttempts: 6             # tentativas (padrão 6)
+decryptLuck: false             # esconde o popup "Tá com sorte?" neste arquivo
 ---
 Conteúdo revelado após o desbloqueio.
 ```
@@ -193,6 +231,42 @@ Resolva em `decryptAttempts` (padrão 6) e a senha é **recuperada, o arquivo ab
 e o tracer ativo é evadido. Perder → a cifra se reembaralha. A palavra-alvo (fixa
 `decryptWord`, aleatória de `decryptWords`, ou de uma lista padrão) é **escolhida
 por arquivo** no load e aparece no **`gmsheet`** (`decryptWord:KERNEL`).
+
+#### Rolagem de sorte ("Tá com sorte? ;)") {#luck-roll}
+
+Quando o minigame de decrypt abre, aparece um popup acima do wordle com um
+campo de **d20**. O jogador pode usar uma vez por arquivo, com chance de
+ajuda — ou de pena.
+
+| Rolagem | Resultado | Carinha |
+|---|---|---|
+| **1** | falha crítica — **perde 2 tentativas** (renderizadas como linhas ✗ no topo do grid) | `;_;` (jitter vermelho) |
+| 2–9 | perde 1 tentativa | `:/` |
+| 10–14 | **revela 1 letra** da palavra-alvo numa linha de dica acima do grid | `:)` |
+| 15–19 | revela 2 letras | `;)` (pulso verde) |
+| **20** | 20 natural — **revela 3 letras** | `\o/` (burst verde) |
+
+**Uma chance por arquivo.** O popup é oferecido uma única vez por
+abertura. Rolar *ou* enviar qualquer palpite no wordle consome o slot —
+ignore o popup só começando a digitar. **Um Esc/clique no backdrop sem
+interagir NÃO consome a chance**, então quem desistiu antes de fazer
+qualquer coisa ainda recupera o slot na próxima vez que abrir.
+
+**O efeito da rolagem persiste entre cancels.** Se você tirou um crítico
+e desistiu antes de terminar o wordle, as 2 linhas queimadas continuam
+lá quando reabrir o arquivo. Vale o mesmo pras letras reveladas — o
+resultado (incluindo as posições aleatórias) fica gravado por arquivo.
+Zera no `reboot` ou troca de cenário, junto com o resto do estado da
+sessão.
+
+**As letras reveladas ensinam, não preenchem.** A linha de dica mostra
+qual letra está em qual posição, mas o jogador ainda precisa digitar a
+palavra inteira no palpite pra contar.
+
+**Opt-out do Mestre:** `decryptLuck: false` no front-matter do arquivo
+esconde o popup — útil pra desafios sem rede de proteção.
+
+> Feature sugerida por **Pedro Fuster**.
 
 ### Teste de dificuldade (`crackDC`)
 
