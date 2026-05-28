@@ -10,7 +10,7 @@
 
 | Command | Action |
 |---|---|
-| `help` | command list |
+| `help` | movable cheat-sheet popup with this scenario's aliases (see [Popup-driven flows](#popup-driven-flows) below) |
 | `ls [path]` · `cd <path>` · `cat <file>` · `pwd` | filesystem navigation |
 | `grep <term> [path]` · `find <name>` | search content / filenames |
 | `check <file>` | scan a file's posture — lock, brute-force & surveillance (see [Cinematics](Cinematics#recon-scan-check-checkdc)) |
@@ -35,6 +35,32 @@ the scenario's `commands` block (see [Authoring: Scenarios](Authoring-Scenarios)
 **Themed aliases:** a scenario may map its own verb onto a built-in via an
 `aliases` block, so the recon scan reads in-fiction — `audit` (IBM), `auspex`
 (Warhammer), `scan`/`probe` (Cyberpunk/Blade Runner) all resolve to `check`.
+The aliases are listed directly under their canonical command in the `help`
+popup, so the cheat sheet teaches each scenario's verbs.
+
+### Popup-driven flows
+
+Several commands hand off to a popup instead of dumping output inline:
+
+- **`help`** opens a movable, resizable cheat sheet on desktop (centered modal
+  with a backdrop on mobile). It lists every command and surfaces the current
+  scenario's `aliases` under the canonical row — `(also: auspex, scrutinize)`
+  under `check` in Warhammer, `audit` under `check` in IBM, and so on. **The
+  prompt stays interactive behind the desktop popup**, so you can keep typing
+  while the cheat sheet is open.
+- **`cat <unlocked-file>`** opens the file in the CRT viewer popup (the same
+  cinematic popup the decrypt minigame win uses).
+- **`crack` / `unlock`** on success automatically open the freshly unlocked
+  file in the viewer the moment the progress bar finishes — no need to type
+  `cat` after.
+- **`crack` / `unlock` / `decrypt`** failures (hardened-file crack, wrong key,
+  failed crack roll, decrypt minigame loss) show a quick acknowledge popup.
+  **Any tracer time penalty waits for the popup to close**, so the trace
+  doesn't bleed seconds while you're still reading the message.
+
+All popups close with **`Esc`**, the **`×`** button, or clicking the backdrop.
+The help popup additionally lets you **drag the header** to move it (desktop
+only) and **drag the bottom-right corner** to resize.
 
 ### Shortcuts and UI
 
@@ -66,7 +92,7 @@ Handy for a GM bookmark:
 
 | Comando | Ação |
 |---|---|
-| `help` | lista de comandos |
+| `help` | popup-colinha móvel com os aliases deste cenário (veja [Fluxos via popup](#fluxos-via-popup) abaixo) |
 | `ls [path]` · `cd <path>` · `cat <file>` · `pwd` | navegação no filesystem |
 | `grep <termo> [path]` · `find <nome>` | busca conteúdo / nomes de arquivo |
 | `check <file>` | escaneia a postura do arquivo — trava, força-bruta e vigilância (veja [Cinematografia](Cinematics#recon-scan-check-checkdc)) |
@@ -86,11 +112,38 @@ Handy for a GM bookmark:
 
 **Aliases temáticos:** um cenário pode mapear seu próprio verbo num built-in via
 bloco `aliases`, pro recon soar in-fiction — `audit` (IBM), `auspex` (Warhammer),
-`scan`/`probe` (Cyberpunk/Blade Runner) resolvem pra `check`.
+`scan`/`probe` (Cyberpunk/Blade Runner) resolvem pra `check`. Os aliases
+aparecem listados embaixo do comando canônico no popup do `help`, então a
+colinha ensina os verbos de cada cenário.
 
 Cada cenário ainda adiciona comandos próprios — ex.: `vk`/`enhance` no Blade
 Runner, `pipboy`/`rads` no Fallout, `trace`/`deploy` no Cyberpunk. Eles são
 declarados no bloco `commands` do cenário (veja [Autoria: Cenários](Authoring-Scenarios)).
+
+### Fluxos via popup
+
+Vários comandos abrem um popup em vez de despejar a saída inline:
+
+- **`help`** abre uma colinha móvel e redimensionável no desktop (modal
+  centralizado com backdrop no mobile). Lista todos os comandos e exibe os
+  `aliases` do cenário atual sob a linha canônica — `(também: auspex,
+  scrutinize)` sob `check` no Warhammer, `audit` sob `check` no IBM, etc. **O
+  prompt continua ativo atrás do popup no desktop**, então dá pra continuar
+  digitando enquanto a colinha está aberta.
+- **`cat <arquivo-desbloqueado>`** abre o arquivo no viewer CRT (o mesmo
+  popup cinematográfico que o minigame de decrypt usa ao vencer).
+- **`crack` / `unlock`** no sucesso abrem automaticamente o arquivo recém-
+  desbloqueado no viewer no instante em que a barra de progresso termina —
+  sem precisar digitar `cat` depois.
+- Falhas de **`crack` / `unlock` / `decrypt`** (arquivo hardened, senha
+  errada, rolagem perdida, minigame de cifra perdido) mostram um popup
+  rápido de confirmação. **Qualquer penalidade de tempo do tracer só é
+  aplicada depois do popup fechar**, então o trace não consome segundos
+  enquanto você lê a mensagem.
+
+Todos os popups fecham com **`Esc`**, o botão **`×`** ou clicando no backdrop.
+O popup do `help` ainda permite **arrastar o cabeçalho** pra mover (só
+desktop) e **arrastar o canto inferior direito** pra redimensionar.
 
 ### Atalhos e UI
 

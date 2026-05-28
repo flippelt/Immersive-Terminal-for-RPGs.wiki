@@ -51,6 +51,18 @@ The surveillance/recon keys are detailed in
 - **`unlock <file> [key]`** — opens by **password**. Omit the key and a masked dialog appears; the progress bar runs in its own popup.
 - **`decrypt <file>`** — the cipher minigame below (when available).
 
+**Success and failure popups.** All three flows hand off to a popup:
+
+- **On success**, `crack` and `unlock` open the freshly unlocked file in the
+  cat viewer the moment the progress bar finishes. No need to type `cat`
+  after.
+- **On failure** (a refused crack on a hardened file, a wrong key, a failed
+  crack roll, a lost decrypt minigame), the terminal shows a quick
+  acknowledge popup (× / Esc / OK / backdrop close). The history-line record
+  is written to scrollback on dismissal, and — critically — **any tracer
+  time penalty waits for the popup to close**, so the trace doesn't bleed
+  seconds while the player is still reading the message.
+
 ### Decrypt minigame {#decrypt-minigame}
 
 **Availability** — `decryptGame` decides, defaulting by crackability:
@@ -147,6 +159,18 @@ As chaves de vigilância/recon estão detalhadas em
 - **`crack <file>`** — **força bruta**. Se `crackable: false`, é recusado (`crackFailMessage`).
 - **`unlock <file> [key]`** — abre por **senha**. Sem a key, abre um diálogo mascarado; a barra roda no próprio popup.
 - **`decrypt <file>`** — o minigame de cifra abaixo (quando disponível).
+
+**Popups de sucesso e falha.** Os três fluxos abrem um popup:
+
+- **No sucesso**, `crack` e `unlock` abrem o arquivo recém-desbloqueado no
+  viewer do `cat` no instante em que a barra de progresso termina — sem
+  precisar digitar `cat` depois.
+- **Na falha** (crack recusado em arquivo hardened, senha errada, rolagem
+  perdida, minigame de decrypt perdido), o terminal mostra um popup rápido
+  de confirmação (× / Esc / OK / backdrop). O registro vai pro scrollback no
+  fechamento, e — importante — **qualquer penalidade de tempo do tracer só
+  é aplicada depois do popup fechar**, então o trace não consome segundos
+  enquanto o jogador lê a mensagem.
 
 ### Minigame de decrypt {#decrypt-minigame}
 

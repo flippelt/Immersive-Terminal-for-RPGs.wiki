@@ -75,6 +75,7 @@ Cyberpunk, Blade Runner, IBM and the Warhammer scenarios all ship one.
 - **A successful crack *or* decrypt stops it** (and prints `evaded`, if set) — you got in before the trace finished.
 - **Hardened (nocrack) watched files:** attempting `crack` trips a fast trace of `nocrackSeconds`.
 - **Per-file overrides:** any of `tracerSeconds`, `tracerPenalty`, `tracerStartAfter`, `tracerNocrackSeconds` on the file win over the theme defaults — difficulty lives on the file.
+- **Failure popups defer the penalty:** when a crack/unlock/decrypt fails, the failure popup blocks the trace from advancing — the `penalty` second-loss (and any `nocrackSeconds` fast-trace) only applies after the player dismisses the popup, so the trace can't bleed seconds while they're reading "rejected".
 - Silent by design. One global countdown per session; cleared on `reboot`/theme switch.
 
 #### The "caught" climax (`tracer.caught`)
@@ -178,6 +179,7 @@ o jogador invade um arquivo **vigiado**. Só arquivos com `tracer: true` ativam
 - **Crack *ou* decrypt bem-sucedido encerra** (e mostra `evaded`, se houver) — você entrou antes do trace terminar.
 - **Arquivos blindados (nocrack) vigiados:** tentar `crack` dispara um trace rápido de `nocrackSeconds`.
 - **Overrides por arquivo:** `tracerSeconds`, `tracerPenalty`, `tracerStartAfter`, `tracerNocrackSeconds` no arquivo têm prioridade sobre o tema — a dificuldade mora no arquivo.
+- **Popups de falha adiam a penalidade:** quando um crack/unlock/decrypt falha, o popup de falha trava o avanço do trace — a perda de `penalty` segundos (e o trace rápido de `nocrackSeconds`) só é aplicada depois que o jogador fecha o popup, então o trace não consome segundos enquanto o jogador lê "rejeitada".
 - Silencioso por design. Uma contagem global por sessão; zera no `reboot`/troca de tema.
 
 #### O clímax "caught" (`tracer.caught`)
