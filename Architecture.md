@@ -13,11 +13,10 @@ src/
   App.jsx                  theme/scenario state, GM mode, CSS vars, URL params, idle
   audio/sfx.js             Web Audio synthesis (keystroke/beep/whoosh/hum)
   styles/{base,crt}.css    @font-face fonts + CRT effect
-  engine/
-    commands.js            parser + built-in commands
-    filesystem.js          path resolver + listDir
-    complete.js            Tab autocomplete
-    markdown.js            line-level markdown renderer
+  # engine logic — virtual filesystem, command parser, crack/tracer/decrypt,
+  # markdown — now lives in the rpgterm-engine npm package (extracted from this
+  # app). The scenario-forge editor consumes the same package, so there's no
+  # schema drift between authoring and play.
   components/
     Terminal.jsx           history, typewriter queue, command ctx
     Prompt.jsx             input with inline cursor
@@ -41,6 +40,7 @@ public/fonts/              self-hosted fonts (.ttf/.otf)
 ### How it fits together
 
 - **`composeTheme(themeId, scenarioId)`** merges a theme skin with a scenario, returning the runtime theme object that `Terminal.jsx` reads.
+- The **[`rpgterm-engine`](https://www.npmjs.com/package/rpgterm-engine)** npm package provides the virtual filesystem, command parser, crack/tracer/decrypt mechanics and scenario composition. The **[scenario-forge](https://github.com/flippelt/scenario-forge)** editor builds scenarios against the same package and can push one here live via `postMessage` (or `?scenario64=`) for preview — no schema drift.
 - Files under `files/` are loaded via `import.meta.glob` and parsed for front-matter at build time; directories are inferred from the path tree.
 - No backend, no client-side router — the theme/scenario are chosen via URL query params (`?theme=…&scenario=…`).
 
@@ -71,11 +71,10 @@ src/
   App.jsx                  estado de tema/cenário, GM mode, CSS vars, URL params, idle
   audio/sfx.js             síntese Web Audio (keystroke/beep/whoosh/hum)
   styles/{base,crt}.css    fontes @font-face + efeito CRT
-  engine/
-    commands.js            parser + comandos built-in
-    filesystem.js          resolver de path + listDir
-    complete.js            autocomplete do Tab
-    markdown.js            renderizador de markdown por linha
+  # o motor — sistema de arquivos virtual, parser de comandos,
+  # crack/tracer/decrypt, markdown — agora vive no pacote npm rpgterm-engine
+  # (extraído deste app). O editor scenario-forge consome o mesmo pacote, então
+  # não há divergência de schema entre autoria e jogo.
   components/
     Terminal.jsx           histórico, fila de typewriter, ctx dos comandos
     Prompt.jsx             input com cursor inline
@@ -99,6 +98,7 @@ public/fonts/              fontes self-hosted (.ttf/.otf)
 ### Como se encaixa
 
 - **`composeTheme(themeId, scenarioId)`** mescla a skin do tema com um cenário, retornando o objeto de tema em runtime que o `Terminal.jsx` lê.
+- O pacote npm **[`rpgterm-engine`](https://www.npmjs.com/package/rpgterm-engine)** fornece o sistema de arquivos virtual, o parser de comandos, as mecânicas de crack/tracer/decrypt e a composição de cenários. O editor **[scenario-forge](https://github.com/flippelt/scenario-forge)** monta cenários sobre o mesmo pacote e consegue enviar um pra cá ao vivo via `postMessage` (ou `?scenario64=`) pra preview — sem divergência de schema.
 - Arquivos em `files/` são carregados via `import.meta.glob` e têm o front-matter parseado em build time; diretórios são inferidos da árvore de paths.
 - Sem backend, sem router no cliente — tema/cenário são escolhidos por query params na URL (`?theme=…&scenario=…`).
 

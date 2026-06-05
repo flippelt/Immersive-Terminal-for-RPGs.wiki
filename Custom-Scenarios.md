@@ -5,6 +5,10 @@
 Run your own campaign on the hosted site **without editing the repo** — load a
 scenario bundle from a URL or paste it as JSON.
 
+> 🛠 The **[scenario-forge](https://github.com/flippelt/scenario-forge)** editor
+> produces exactly these: export a JSON bundle or copy a `?scenario64=` link
+> straight from the app (and preview it live before sharing).
+
 ---
 
 ## English
@@ -63,6 +67,10 @@ A bundle mirrors a `scenario.json` plus a `files` map and an optional base
 ---
 
 ## Português
+
+> 🛠 O editor **[scenario-forge](https://github.com/flippelt/scenario-forge)**
+> produz exatamente isto: exporte um bundle JSON ou copie um link `?scenario64=`
+> direto do app (e teste no preview antes de compartilhar).
 
 ### Carregando
 
