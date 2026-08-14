@@ -13,12 +13,8 @@ src/
   App.jsx                  theme/scenario state, GM mode, CSS vars, URL params, idle
   audio/sfx.js             Web Audio synthesis (keystroke/beep/whoosh/hum)
   styles/{base,crt}.css    @font-face fonts + CRT effect
-  # engine logic — virtual filesystem, command parser, crack/tracer/decrypt,
-  # markdown — now lives in the rpgterm-engine npm package (extracted from this
-  # app). The scenario-forge editor consumes the same package, so there's no
-  # schema drift between authoring and play.
   components/
-    Terminal.jsx           history, typewriter queue, command ctx
+    Terminal.jsx           history, typewriter queue, command ctx (host smoke-tested)
     Prompt.jsx             input with inline cursor
     OutputLine.jsx         line (typewriter / banner / progress / countdown)
     ProgressModal.jsx      popup with the animated bar (crack/decrypt)
@@ -29,20 +25,35 @@ src/
     Screensaver.jsx        idle animation
     ThemeSwitcher.jsx · AudioToggle.jsx
   themes/
-    index.js                       registry + loader (glob + front-matter) + composeTheme
-    <id>.json                      skins
+    index.js                       disk loader only (import.meta.glob)
     scenarios/<theme>/<id>/
       scenario.json                motd + commands + login + events + selfDestruct + tracer
       files/**                     terminal files (text / front-matter)
 public/fonts/              self-hosted fonts (.ttf/.otf)
 ```
 
+Logic that used to live here — VFS, command parser, crack/tracer/decrypt,
+markdown, **skins**, **composeTheme / composeCustomScenario**, **JSON Schema** —
+is in [`rpgterm-engine`](https://www.npmjs.com/package/rpgterm-engine). This
+repo is the reference host + demo fixtures. The **[scenario-forge](https://github.com/flippelt/scenario-forge)**
+editor consumes the same package.
+
 ### How it fits together
 
-- **`composeTheme(themeId, scenarioId)`** merges a theme skin with a scenario, returning the runtime theme object that `Terminal.jsx` reads.
-- The **[`rpgterm-engine`](https://www.npmjs.com/package/rpgterm-engine)** npm package provides the virtual filesystem, command parser, crack/tracer/decrypt mechanics and scenario composition. The **[scenario-forge](https://github.com/flippelt/scenario-forge)** editor builds scenarios against the same package and can push one here live via `postMessage` (or `?scenario64=`) for preview — no schema drift.
-- Files under `files/` are loaded via `import.meta.glob` and parsed for front-matter at build time; directories are inferred from the path tree.
-- No backend, no client-side router — the theme/scenario are chosen via URL query params (`?theme=…&scenario=…`).
+- **`src/themes/index.js`** globs `scenarios/*/*/files/**` and calls
+  `composeTheme(themeId, loadedScenario, lang)` from the engine. It does not
+  reimplement front-matter, i18n or the skin merge.
+- **Schema** (`rpgterm-engine/schema` and `rpgterm-engine/schema/frontmatter`)
+  is the contract. CI in this repo validates every demo `scenario.json` and
+  every file's front-matter against it. `composeCustomScenario` validates a
+  pasted/shared bundle before composing.
+- The **[scenario-forge](https://github.com/flippelt/scenario-forge)** editor
+  can push a bundle here live via `postMessage` (`rpgterm:load`) or
+  `?scenario64=` for preview.
+- No backend, no client-side router — the theme/scenario are chosen via URL
+  query params (`?theme=…&scenario=…`).
+- Skins are **not** added in this repo. Open a PR on `rpgterm-engine`
+  (`src/themes/<id>.json`).
 
 ### Offline / PWA
 
@@ -71,10 +82,6 @@ src/
   App.jsx                  estado de tema/cenário, GM mode, CSS vars, URL params, idle
   audio/sfx.js             síntese Web Audio (keystroke/beep/whoosh/hum)
   styles/{base,crt}.css    fontes @font-face + efeito CRT
-  # o motor — sistema de arquivos virtual, parser de comandos,
-  # crack/tracer/decrypt, markdown — agora vive no pacote npm rpgterm-engine
-  # (extraído deste app). O editor scenario-forge consome o mesmo pacote, então
-  # não há divergência de schema entre autoria e jogo.
   components/
     Terminal.jsx           histórico, fila de typewriter, ctx dos comandos
     Prompt.jsx             input com cursor inline
@@ -87,20 +94,36 @@ src/
     Screensaver.jsx        animação ociosa
     ThemeSwitcher.jsx · AudioToggle.jsx
   themes/
-    index.js                       registry + loader (glob + front-matter) + composeTheme
-    <id>.json                      skins
+    index.js                       só o loader de disco (import.meta.glob)
     scenarios/<tema>/<id>/
       scenario.json                motd + commands + login + events + selfDestruct + tracer
       files/**                     arquivos do terminal (texto / front-matter)
 public/fonts/              fontes self-hosted (.ttf/.otf)
 ```
 
+A lógica que morava aqui — VFS, parser de comandos, crack/tracer/decrypt,
+markdown, **skins**, **composeTheme / composeCustomScenario**, **JSON Schema** —
+está no [`rpgterm-engine`](https://www.npmjs.com/package/rpgterm-engine). Este
+repo é o host de referência + fixtures de demo. O editor
+**[scenario-forge](https://github.com/flippelt/scenario-forge)** consome o mesmo
+pacote.
+
 ### Como se encaixa
 
-- **`composeTheme(themeId, scenarioId)`** mescla a skin do tema com um cenário, retornando o objeto de tema em runtime que o `Terminal.jsx` lê.
-- O pacote npm **[`rpgterm-engine`](https://www.npmjs.com/package/rpgterm-engine)** fornece o sistema de arquivos virtual, o parser de comandos, as mecânicas de crack/tracer/decrypt e a composição de cenários. O editor **[scenario-forge](https://github.com/flippelt/scenario-forge)** monta cenários sobre o mesmo pacote e consegue enviar um pra cá ao vivo via `postMessage` (ou `?scenario64=`) pra preview — sem divergência de schema.
-- Arquivos em `files/` são carregados via `import.meta.glob` e têm o front-matter parseado em build time; diretórios são inferidos da árvore de paths.
-- Sem backend, sem router no cliente — tema/cenário são escolhidos por query params na URL (`?theme=…&scenario=…`).
+- **`src/themes/index.js`** faz glob de `scenarios/*/*/files/**` e chama
+  `composeTheme(themeId, loadedScenario, lang)` do engine. Não reimplementa
+  front-matter, i18n nem o merge da skin.
+- O **schema** (`rpgterm-engine/schema` e `rpgterm-engine/schema/frontmatter`)
+  é o contrato. O CI deste repo valida cada `scenario.json` de demo e o
+  front-matter de cada arquivo. `composeCustomScenario` valida um bundle
+  colado/compartilhado antes de montar.
+- O editor **[scenario-forge](https://github.com/flippelt/scenario-forge)**
+  consegue enviar um bundle pra cá ao vivo via `postMessage` (`rpgterm:load`)
+  ou `?scenario64=` pra preview.
+- Sem backend, sem router no cliente — tema/cenário são escolhidos por query
+  params na URL (`?theme=…&scenario=…`).
+- Skins **não** se adicionam neste repo. Abra um PR no `rpgterm-engine`
+  (`src/themes/<id>.json`).
 
 ### Offline / PWA
 

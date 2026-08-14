@@ -7,9 +7,14 @@ campaign content. One theme can host several scenarios — see
 [Authoring: Scenarios](Authoring-Scenarios).
 
 ```
-src/themes/<id>.json                     skin + defaultScenario
-src/themes/scenarios/<theme>/<id>/       campaign
+rpgterm-engine/src/themes/<id>.json      skin + defaultScenario  (package)
+src/themes/scenarios/<theme>/<id>/       campaign fixture         (this repo)
 ```
+
+Skins ship in [`rpgterm-engine`](https://github.com/flippelt/rpgterm-engine)
+(`src/themes/<id>.json`). This host only keeps demo scenarios. To add a new
+system look, open a PR on the engine package — do not add `src/themes/<id>.json`
+here. The JSON shape below is unchanged; only the file's home moved.
 
 ---
 

@@ -23,7 +23,7 @@ stays short — the detail lives here.
 - **[Custom Scenarios](Custom-Scenarios)** — load a campaign from a URL or pasted JSON, no repo edit.
 - **[Locked Files](Locked-Files)** — front-matter reference, `crack` vs `decrypt`, difficulty rolls (`crackDC`), unlock chains (`reveals`).
 - **[Cinematics](Cinematics)** — unlock events, countdowns, self-destruct popup, the Cyberpunk tracer.
-- **[Architecture](Architecture)** — source layout and the self-hosted fonts.
+- **[Architecture](Architecture)** — host vs `rpgterm-engine`, schema, source layout, fonts.
 
 ### Quick start
 
@@ -50,7 +50,7 @@ See the [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs) for bu
 - **[Cenários Custom](Custom-Scenarios)** — carregar uma campanha de uma URL ou JSON colado, sem editar o repo.
 - **[Arquivos Trancados](Locked-Files)** — referência do front-matter, `crack` vs `decrypt`, teste de dificuldade (`crackDC`), cadeias (`reveals`).
 - **[Cinematografia](Cinematics)** — eventos ao destrancar, contagens regressivas, popup de autodestruição, o rastreador do Cyberpunk.
-- **[Arquitetura](Architecture)** — layout do código-fonte e as fontes self-hosted.
+- **[Arquitetura](Architecture)** — host vs `rpgterm-engine`, schema, layout do código, fontes.
 
 ### Início rápido
 
