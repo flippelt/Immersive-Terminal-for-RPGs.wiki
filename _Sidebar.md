@@ -11,5 +11,7 @@
 
 **Links**
 - [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs)
-- [Live demo](https://flippelt.github.io/Immersive-Terminal-for-RPGs/demo/)
+- [Live demo](https://flippelt.github.io/Immersive-Terminal-for-RPGs/)
+- [scenario-forge](https://flippelt.github.io/scenario-forge/) — editor web
+- [rpgterm-engine](https://www.npmjs.com/package/rpgterm-engine)
 - [Contributing](https://github.com/flippelt/Immersive-Terminal-for-RPGs/blob/main/CONTRIBUTING.en.md)

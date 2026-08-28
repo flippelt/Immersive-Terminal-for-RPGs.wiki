@@ -10,10 +10,11 @@ For locked files (front-matter, `crack`/`decrypt`, difficulty rolls) see
 
 ## English
 
-> 🛠 **Prefer not to hand-edit JSON?** The **[scenario-forge](https://github.com/flippelt/scenario-forge)**
-> desktop editor builds this whole folder from forms — file tree, lock/crack/tracer
-> flags, dialog, events — validates it and previews it live in this terminal,
-> exporting the versionable folder, a JSON bundle, or a link.
+> 🛠 **Prefer not to hand-edit JSON?** The **[scenario-forge](https://flippelt.github.io/scenario-forge/)**
+> web editor builds this whole folder from forms — file tree, lock/crack/tracer
+> flags, dialog, events — validates it and previews it in-process (same
+> `rpgterm-engine` pin). Export a versionable folder (Chrome/Edge) or a `.zip`,
+> a JSON bundle, or a `?scenario64=` link.
 
 A scenario is a **folder**: metadata in `scenario.json`, and the terminal files
 as **real files** inside `files/`. The loader discovers everything on its own —
@@ -112,11 +113,12 @@ imageAlt: suspect still, frame 47
 
 ## Português
 
-> 🛠 **Prefere não editar JSON na mão?** O editor desktop
-> **[scenario-forge](https://github.com/flippelt/scenario-forge)** monta essa
+> 🛠 **Prefere não editar JSON na mão?** O editor web
+> **[scenario-forge](https://flippelt.github.io/scenario-forge/)** monta essa
 > pasta inteira por formulário — árvore de arquivos, flags de lock/crack/tracer,
-> diálogo, eventos —, valida e testa **neste terminal ao vivo**, exportando a
-> pasta versionável, um bundle JSON ou um link.
+> diálogo, eventos —, valida e testa no preview in-process (mesmo pin do
+> `rpgterm-engine`). Exporta a pasta versionável (Chrome/Edge) ou um `.zip`,
+> um bundle JSON ou um link `?scenario64=`.
 
 Um cenário é uma **pasta**: metadata num `scenario.json` e os arquivos do
 terminal como **arquivos reais** dentro de `files/`. O loader descobre tudo

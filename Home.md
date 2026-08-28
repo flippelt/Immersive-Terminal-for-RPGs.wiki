@@ -7,9 +7,10 @@ how to author themes and scenarios, locked files, and the cinematic effects
 (events, self-destruct, tracer). The [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs)
 stays short — the detail lives here.
 
-> 🛠 **Companion editor:** build scenarios visually (no hand-edited JSON) with
-> **[scenario-forge](https://github.com/flippelt/scenario-forge)** — file tree,
-> flags, dialog and events by form, with a live preview in this terminal.
+> 🛠 **Companion editor (web):** build scenarios visually (no hand-edited JSON) with
+> **[scenario-forge](https://flippelt.github.io/scenario-forge/)** — file tree,
+> flags, dialog and events by form, with a live in-process preview. Same engine
+> as this terminal (`rpgterm-engine`).
 
 ---
 
@@ -38,9 +39,10 @@ See the [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs) for bu
 
 ## Português
 
-> 🛠 **Editor companheiro:** monte cenários visualmente (sem editar JSON) com o
-> **[scenario-forge](https://github.com/flippelt/scenario-forge)** — árvore de
-> arquivos, flags, diálogo e eventos por formulário, com preview ao vivo neste terminal.
+> 🛠 **Editor companheiro (web):** monte cenários visualmente (sem editar JSON) em
+> **[scenario-forge](https://flippelt.github.io/scenario-forge/)** — árvore de
+> arquivos, flags, diálogo e eventos por formulário, com preview in-process.
+> Mesmo motor deste terminal (`rpgterm-engine`).
 
 ### Páginas
 
