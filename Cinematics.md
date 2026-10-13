@@ -6,6 +6,8 @@ Three GM-authored cinematic effects: **unlock events**, the **self-destruct
 popup**, and the **tracer**. All are optional and defined in `scenario.json`
 (or the theme skin).
 
+![Crack on a watched file: progress bar plus `ICE trace evaded` when the roll lands](images/crack-attempt.png)
+
 ---
 
 ## English

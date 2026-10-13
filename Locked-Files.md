@@ -2,6 +2,10 @@
 
 🇧🇷 [Português](#português) · 🇬🇧 [English](#english)
 
+![`ls suspects` — locked files show `[LOCKED]`](images/ls-locked.png)
+
+![`crack voidchild.dat` — difficulty roll, progress bar, ICE trace](images/crack-attempt.png)
+
 ---
 
 ## English

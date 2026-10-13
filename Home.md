@@ -7,6 +7,10 @@ how to author themes and scenarios, locked files, and the cinematic effects
 (events, self-destruct, tracer). The [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs)
 stays short — the detail lives here.
 
+![Heimdall (NetWatch) after boot — MOTD and prompt](images/scenario-motd.png)
+
+![`cat case.md` opens the CRT file viewer](images/scenario-load.png)
+
 > 🛠 **Companion editor (web):** build scenarios visually (no hand-edited JSON) with
 > **[scenario-forge](https://flippelt.github.io/scenario-forge/)** — file tree,
 > flags, dialog and events by form, with a live in-process preview. Same engine
@@ -43,6 +47,10 @@ See the [README](https://github.com/flippelt/Immersive-Terminal-for-RPGs) for bu
 > **[scenario-forge](https://flippelt.github.io/scenario-forge/)** — árvore de
 > arquivos, flags, diálogo e eventos por formulário, com preview in-process.
 > Mesmo motor deste terminal (`rpgterm-engine`).
+
+![Heimdall (NetWatch) depois do boot — MOTD e prompt](images/scenario-motd.png)
+
+![`cat case.md` abre o visualizador CRT](images/scenario-load.png)
 
 ### Páginas
 

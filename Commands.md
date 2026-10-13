@@ -2,6 +2,8 @@
 
 🇧🇷 [Português](#português) · 🇬🇧 [English](#english)
 
+![`help` opens a movable cheat-sheet of every command](images/help-popup.png)
+
 ---
 
 ## English

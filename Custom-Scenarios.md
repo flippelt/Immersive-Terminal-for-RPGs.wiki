@@ -5,6 +5,8 @@
 Run your own campaign on the hosted site **without editing the repo** — load a
 scenario bundle from a URL or paste it as JSON.
 
+![`loadscenario` with no argument opens the paste-JSON dialog](images/custom-scenario.png)
+
 > 🛠 The **[scenario-forge](https://flippelt.github.io/scenario-forge/)** web
 > editor produces exactly these: export a JSON bundle or copy a `?scenario64=`
 > link (and preview it in-process before sharing).
